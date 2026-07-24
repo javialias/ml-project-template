@@ -22,3 +22,7 @@ htmlcov/
 
 # Notebooks
 .ipynb_checkpoints/
+
+# Claude Code (local, personal — .claude/settings.json and custom
+# commands/skills are shared project config and stay tracked)
+.claude/settings.local.json

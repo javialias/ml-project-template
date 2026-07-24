@@ -4,34 +4,43 @@
 > Read upstream in the Claude chat project to re-plan. Keep it under one screen:
 > overwrite, don't append history — git remembers the past.
 
-**Last session:** 2026-07-19 · **Phase:** Week 0 / scaffold
-**`make check`:** green — lint, format check, mypy --strict, pytest (2 passed, 100% coverage)
+**Last session:** 2026-07-19 · **Phase:** Week 0 / scaffold — COMPLETE
+**`make check`:** green — lint, format check, mypy --strict, pytest (2 passed)
 
 ## Done since last sync
-- Scaffolded the repo per ADR-000: `uv`-managed `pyproject.toml` (Python 3.12, src layout,
-  package `ml_template`), dev deps (ruff, mypy, pytest, pytest-cov) with strict config.
-- Added `src/ml_template/example.py` (typed `mean()`), mirrored `tests/test_example.py`.
-- Added `.pre-commit-config.yaml` (ruff lint+format, mypy), `Makefile`
-  (setup/lint/typecheck/test/check/clean), `.github/workflows/ci.yml` (uv + `make check`
-  on push/PR), `.gitignore`, `README.md` skeleton, `notebooks/.gitkeep`.
-- Verified end to end: `make check` passes clean; `make clean` + `make setup` round-trip
-  works; pre-commit and CI YAML validated for syntax.
+- Week 0 closed. Template repo scaffolded per ADR-000: `uv`-managed `pyproject.toml`
+  (Python 3.12, src layout, package `ml_template`), dev deps (ruff, mypy, pytest,
+  pytest-cov, pre-commit) with strict config, `src/ml_template/example.py` (typed
+  `mean()`) + mirrored test, `.pre-commit-config.yaml`, `Makefile`, CI workflow,
+  `.gitignore`, `README.md` skeleton, `notebooks/.gitkeep`.
+- Repo public on GitHub; CI green on push.
+- MCP research servers wired into Claude Code (VS Code): Exa (code/docs search),
+  alphaXiv (arXiv full text). Verified by pulling the QLoRA paper (arXiv:2305.14314).
 
 ## In flight
-- None — scaffold is complete and self-consistent.
+- None — scaffold complete and self-consistent.
 
 ## Blocked / friction
-- None.
+- None blocking. Two setup frictions hit and resolved during Week 0, recorded here for
+  honesty (belong in DECISIONS.md as a note):
+  1. `pre-commit` was absent from dev-deps in the generated scaffold — caught when
+     `uv run pre-commit install` failed; fixed with `uv add --dev pre-commit`. Example
+     of auditing agent-generated scaffolding rather than trusting it.
+  2. OrbStack daemon not running on first `docker run` — resolved by launching the app
+     (VM starts on app launch, not on install).
 
 ## Metrics snapshot
-- Test coverage: 100% (2 tests, trivial example module — expected to drop as real code lands).
+- Coverage: high on a trivial example module — NOT meaningful. Will set a real floor
+  (~80%) when Project 1 lands actual logic; test quality > coverage %.
 
 ## Next planned
-- When cloning this template for a real project: fill in `docs/ARCHITECTURE.md` (purpose,
-  components, data flow, quality gates) upstream in chat before writing core logic.
-- Replace README badge placeholders (`<owner>/<repo>`) once pushed to a GitHub remote.
-- Nothing else queued at the template level.
+- START PROJECT 1 (credit-scoring model-as-a-service). Architecture-first: design
+  `docs/ARCHITECTURE.md` in chat before writing model code.
+  - Open design question under discussion: `/predict` contract — customer-ID lookup
+    (feature-store path) vs full feature vector supplied by caller. Decides whether the
+    service owns feature retrieval and must handle train/serve skew + freshness.
+- Housekeeping when next in template repo: replace README badge placeholders
+  (`<owner>/<repo>`); add the pre-commit-gap note to DECISIONS.md.
 
 ## Questions for chat
-- None — ADR-000 already covered every toolchain choice made this session; implemented
-  as-is, no deviations.
+- Resolved the `/predict` contract question -> will fix ARCHITECTURE.md for Project 1.
